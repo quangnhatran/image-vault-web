@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Image Vault</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <main class="app">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Image Vault Web</p>
+        <h1>Lưu, quản lý và tải toàn bộ hình ảnh của bạn</h1>
+        <p class="muted">Web yêu cầu bạn cấp quyền bằng cách chọn nhiều ảnh hoặc chọn cả thư mục ảnh. Trình duyệt không cho phép website tự quét toàn bộ bộ sưu tập nếu chưa có thao tác chọn từ bạn.</p>
+      </div>
+      <div id="userBox" class="user-box hidden"></div>
+    </section>
+
+    <section id="authSection" class="grid two">
+      <form id="signupForm" class="card">
+        <h2>Sign up</h2>
+        <label>Email<input name="email" type="email" required autocomplete="email" /></label>
+        <label>Mật khẩu<input name="password" type="password" required minlength="6" autocomplete="new-password" /></label>
+        <button type="submit">Tạo tài khoản</button>
+      </form>
+
+      <form id="loginForm" class="card">
+        <h2>Log in</h2>
+        <label>Email<input name="email" type="email" required autocomplete="email" /></label>
+        <label>Mật khẩu<input name="password" type="password" required autocomplete="current-password" /></label>
+        <button type="submit">Đăng nhập</button>
+      </form>
+    </section>
+
+    <section id="vaultSection" class="hidden">
+      <div class="steps">
+        <div class="step active"><span>1</span><b>Cho phép truy cập ảnh</b><p>Bấm chọn nhiều ảnh hoặc chọn cả thư mục.</p></div>
+        <div class="step"><span>2</span><b>Upload nhiều ảnh</b><p>Ảnh bạn chọn sẽ hiện ở danh sách trước khi upload.</p></div>
+        <div class="step"><span>3</span><b>Lưu lên web</b><p>Server lưu file vào thư mục uploads và ghi database.</p></div>
+        <div class="step"><span>4</span><b>Download tất cả</b><p>Tải toàn bộ ảnh của tài khoản về dạng ZIP.</p></div>
+      </div>
+
+      <div class="card upload-card">
+        <h2>Upload ảnh</h2>
+        <p class="muted">Chọn nhiều ảnh hoặc cả thư mục chứa ảnh. Trên điện thoại, nút “Chọn ảnh” sẽ mở bộ sưu tập theo quyền của hệ điều hành.</p>
+        <div class="actions">
+          <label class="picker">Chọn nhiều ảnh<input id="fileInput" type="file" accept="image/*" multiple hidden /></label>
+          <label class="picker secondary">Chọn thư mục ảnh<input id="folderInput" type="file" accept="image/*" multiple webkitdirectory directory hidden /></label>
+          <button id="uploadBtn" disabled>Lưu toàn bộ hình ảnh lên web</button>
+          <a id="downloadAll" class="button ghost" href="/api/download-all">Download toàn bộ về bộ sưu tập</a>
+          <button id="logoutBtn" class="danger">Log out</button>
+        </div>
+        <div id="selectedInfo" class="selected-info">Chưa chọn ảnh.</div>
+      </div>
+
+      <div class="grid two">
+        <section class="card">
+          <div class="section-title"><h2>Ảnh đã lưu</h2><button id="refreshBtn" class="small">Làm mới</button></div>
+          <div id="gallery" class="gallery"></div>
+        </section>
+        <section class="card">
+          <h2>Log đăng nhập / đăng xuất</h2>
+          <div id="logs" class="logs"></div>
+        </section>
+      </div>
+    </section>
+
+    <div id="toast" class="toast hidden"></div>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
